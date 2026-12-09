@@ -137,3 +137,6 @@ dist
 .pnp.*
 
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Linux,Node
+
+node_modules/
+.env

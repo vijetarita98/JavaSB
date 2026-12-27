@@ -22,7 +22,7 @@ app.use(express.urlencoded({ extended: true, limit: "16kb" }));
 app.use(express.static("public")); // Serve files in the "public" folder directly to the browser
 // ⚠️ BUG: this passes the express library itself as middleware. It never calls next(),
 // so requests get stuck here and never reach the routes below. Fix: delete this line.
-app.use(express)
+// app.use(express)
 app.use(cookieParser()) // Read cookies into req.cookies
 
 // routes import

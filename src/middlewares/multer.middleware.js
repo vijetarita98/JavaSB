@@ -2,7 +2,7 @@ import multer from "multer"; // Middleware that handles file uploads
 // ⚠️ BUG: "require" does not work here because package.json has "type": "module".
 // This file crashes when imported. crypto is not used yet, so the fix is to delete this line
 // (or write: import crypto from "crypto").
-const crypto = require('crypto')
+// const crypto = require('crypto')
 
 // diskStorage = save uploaded files on our server's disk
 const storage = multer.diskStorage({
@@ -22,12 +22,13 @@ const storage = multer.diskStorage({
 
 })
 
+
 // const upload = multer({ storage: storage })
 
 //above code is taken from readme file of multer 
 
 // Create the upload middleware. Typo: "uplaod" should be "upload"
-export const uplaod = multer({
+export const upload = multer({
   storage, // Short for storage: storage
 })
 

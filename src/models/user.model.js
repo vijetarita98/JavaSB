@@ -1,10 +1,11 @@
 import mongoose ,{Schema} from "mongoose" // mongoose talks to MongoDB; Schema describes how data looks
+import jwt from "jsonwebtoken"
 import bcrypt from "bcrypt" // Turns passwords into unreadable text (hashing)
 // ⚠️ BUG: jwt is used below but never imported. Fix: import jwt from "jsonwebtoken"
 
 // ⚠️ BUG: the name here is "UserSchema", but the code below uses "userSchema".
 // JavaScript cares about capital letters, so this file crashes. Fix: rename this to userSchema.
-const UserSchema = new Schema ({
+const userSchema = new Schema ({
   usernamme: { // Typo: should be "username"
     type: String, // Must be text
     required: true, // Cannot be empty
@@ -61,7 +62,7 @@ userSchema.pre("save",async function(next) {
   // In older Mongoose versions, next() meant "my work is done, continue"
   // 10 = salt rounds: a higher number is slower but harder to crack
   // ⚠️ BUG: bcrypt.hash() takes time, so it needs "await": await bcrypt.hash(this.password,10)
-  this.password  = bcrypt.hash(this.password,10)
+  this.password  = await bcrypt.hash(this.password,10)
   next() // Continue to saving (see the bug note above)
 })
 

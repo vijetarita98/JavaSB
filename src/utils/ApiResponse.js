@@ -9,8 +9,8 @@ class ApiResponse{
     this.sucess = statusCode<400 // Typo: should be "success", to match ApiError
   }
 }
-// ⚠️ BUG: there is no export, so no other file can use this class. Fix: add  export { ApiResponse }
-
+// 
+export {ApiResponse}
 /*
  * QUICK SUMMARY
  * - Gives every successful reply the same shape: statusCode, data, message, sucess.
